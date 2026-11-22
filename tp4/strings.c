@@ -2,16 +2,14 @@
 #include <stdlib.h>
 
 char* str_dup(const char* src) {
-    //On doit d'abord connaitre la taille 
     int len = str_len(src);
 
-    //On doit connaitre la string de reception d'ou le malloc
     char* dup = malloc( (len + 1) * sizeof(char) );  
     for (int i = 0; i<len;i++){
         dup[i]=src[i];
     }
     dup[len]='\0';
-    return dup;   // LÉGAL : dup est sur le tas, elle survit au return
+    return dup;  
 }
 
 int str_equals(const char* a, const char* b){
