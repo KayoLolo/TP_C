@@ -1,9 +1,10 @@
 #ifndef HASH_H;
 #define HASH_H;
 
-typedef struct {
-    char* key; 
-    int value; 
+typedef struct Entry {
+    char* key;
+    int value;
+    struct Entry* next;
 } Entry;
 
 typedef struct {

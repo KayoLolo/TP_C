@@ -9,6 +9,7 @@ typedef struct Scope {
 } Scope;
 
 
+
 Scope* scope_pop(Scope* top);
 
 Scope* scope_push(Scope* parent);
