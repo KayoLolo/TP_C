@@ -38,7 +38,7 @@ int* scope_get(Scope* top, const char* name){
     if(name == NULL || top == NULL ) return NULL;
     Scope* current = top;
     while(current!=NULL){
-        int* result = map_get(current->cars, name);
+        int* result = map_get(current->vars, name);
         if(result!=NULL){
             return result;
         }
@@ -46,3 +46,4 @@ int* scope_get(Scope* top, const char* name){
     }
     return NULL;
 }
+

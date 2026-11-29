@@ -27,6 +27,8 @@ Entry* create_entry(const char* key, int value){
     } 
 
     entry->value = value;
+
+    entry->next = NULL;
     
     return entry;
 }
