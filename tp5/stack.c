@@ -27,3 +27,22 @@ Scope* scope_pop(Scope* top){
     free(top);
     return parent;
 }
+
+void scope_declare(Scope* top, const char* name, int value){
+    if(name == NULL || top == NULL ) return;
+    
+    map_put(top->vars, name, value);
+}
+
+int* scope_get(Scope* top, const char* name){
+    if(name == NULL || top == NULL ) return NULL;
+    Scope* current = top;
+    while(current!=NULL){
+        int* result = map_get(current->cars, name);
+        if(result!=NULL){
+            return result;
+        }
+        current = current->parent;
+    }
+    return NULL;
+}
